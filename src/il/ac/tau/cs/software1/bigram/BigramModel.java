@@ -114,8 +114,27 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        int [][] matrix = new int [vocabulary.length][vocabulary.length];
+        BufferedReader br = new BufferedReader(new FileReader(fileName));
+        String line;
+        String first;
+        String second;
+        int i=-1;
+        int j=-1;
+        while ((line = br.readLine()) != null) {
+            String[] words = line.trim().split("\\s+");
+            for (int t=0;t<words.length-1;t++){
+               first = normalizeWord(words[t]);
+               second= normalizeWord(words[t+1]);
+               i=findIndex(vocabulary, first);
+               j=findIndex(vocabulary, second);
+               if(i!=ELEMENT_NOT_FOUND && j!=ELEMENT_NOT_FOUND){
+                    matrix[i][j]++;  
+                }
+            }
+        }
+        br.close();
+        return matrix;
     }
 
     /*
