@@ -209,8 +209,28 @@ public class BigramModel {
      * $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
+        String[] words = sentence.split(" ");
+        if (sentence.isEmpty()) {
+            return true;
+        }
+        if (words.length == 1) {
+            return (findIndex(mVocabulary, words[0]) != ELEMENT_NOT_FOUND);
+        }
+        for (int i = 0; i < words.length - 1; i++) {
+            int first = findIndex(mVocabulary, words[i]);
+            int second = findIndex(mVocabulary, words[i + 1]);
+
+            if (first == ELEMENT_NOT_FOUND || second == ELEMENT_NOT_FOUND) {
+                return false;
+            }
+
+            if (mBigramCounts[first][second] == 0) {
+                return false;
+            }
+        }
+
+        return true;
+
     }
 
     ///////////////////////////////////////////////////////////////////////////
